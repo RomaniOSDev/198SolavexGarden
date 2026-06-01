@@ -3,33 +3,105 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 77;
+	objectVersion = 60;
 	objects = {
+
+/* Begin PBXBuildFile section */
+		30BE54E12FCDC57E00ED4307 /* AchievementBannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE549F2FCDC57E00ED4307 /* AchievementBannerView.swift */; };
+		30BE54E22FCDC57E00ED4307 /* BackgroundPatternView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54A02FCDC57E00ED4307 /* BackgroundPatternView.swift */; };
+		30BE54E32FCDC57E00ED4307 /* CommonComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54A12FCDC57E00ED4307 /* CommonComponents.swift */; };
+		30BE54E42FCDC57E00ED4307 /* CustomCells.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54A22FCDC57E00ED4307 /* CustomCells.swift */; };
+		30BE54E52FCDC57E00ED4307 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54A32FCDC57E00ED4307 /* DesignSystem.swift */; };
+		30BE54E62FCDC57E00ED4307 /* ShakeEffect.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54A42FCDC57E00ED4307 /* ShakeEffect.swift */; };
+		30BE54E72FCDC57E00ED4307 /* NotificationNames.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54A62FCDC57E00ED4307 /* NotificationNames.swift */; };
+		30BE54E82FCDC57E00ED4307 /* AppLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54A82FCDC57E00ED4307 /* AppLinks.swift */; };
+		30BE54E92FCDC57E00ED4307 /* DateHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54A92FCDC57E00ED4307 /* DateHelpers.swift */; };
+		30BE54EA2FCDC57E00ED4307 /* Achievement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54AB2FCDC57E00ED4307 /* Achievement.swift */; };
+		30BE54EB2FCDC57E00ED4307 /* FocusPreset.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54AC2FCDC57E00ED4307 /* FocusPreset.swift */; };
+		30BE54EC2FCDC57E00ED4307 /* FocusSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54AD2FCDC57E00ED4307 /* FocusSession.swift */; };
+		30BE54ED2FCDC57E00ED4307 /* Habit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54AE2FCDC57E00ED4307 /* Habit.swift */; };
+		30BE54EE2FCDC57E00ED4307 /* HabitCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54AF2FCDC57E00ED4307 /* HabitCategory.swift */; };
+		30BE54EF2FCDC57E00ED4307 /* SubTaskItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54B02FCDC57E00ED4307 /* SubTaskItem.swift */; };
+		30BE54F02FCDC57E00ED4307 /* TaskItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54B12FCDC57E00ED4307 /* TaskItem.swift */; };
+		30BE54F12FCDC57E00ED4307 /* TaskRecurrence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54B22FCDC57E00ED4307 /* TaskRecurrence.swift */; };
+		30BE54F22FCDC57E00ED4307 /* TaskTemplate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54B32FCDC57E00ED4307 /* TaskTemplate.swift */; };
+		30BE54F32FCDC57E00ED4307 /* HapticManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54B52FCDC57E00ED4307 /* HapticManager.swift */; };
+		30BE54F42FCDC57E00ED4307 /* SoundManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54B62FCDC57E00ED4307 /* SoundManager.swift */; };
+		30BE54F52FCDC57E00ED4307 /* AppStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54B82FCDC57E00ED4307 /* AppStorage.swift */; };
+		30BE54F62FCDC57E00ED4307 /* FocusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54BB2FCDC57E00ED4307 /* FocusView.swift */; };
+		30BE54F72FCDC57E00ED4307 /* FocusViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54BC2FCDC57E00ED4307 /* FocusViewModel.swift */; };
+		30BE54F82FCDC57E00ED4307 /* FocusHabitsContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54BE2FCDC57E00ED4307 /* FocusHabitsContainerView.swift */; };
+		30BE54F92FCDC57E00ED4307 /* HabitsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54C02FCDC57E00ED4307 /* HabitsView.swift */; };
+		30BE54FA2FCDC57E00ED4307 /* HabitsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54C12FCDC57E00ED4307 /* HabitsViewModel.swift */; };
+		30BE54FB2FCDC57E00ED4307 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54C32FCDC57E00ED4307 /* HomeView.swift */; };
+		30BE54FC2FCDC57E00ED4307 /* HomeWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54C42FCDC57E00ED4307 /* HomeWidgets.swift */; };
+		30BE54FD2FCDC57E00ED4307 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54C62FCDC57E00ED4307 /* OnboardingView.swift */; };
+		30BE54FE2FCDC57E00ED4307 /* ProductivityViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54C82FCDC57E00ED4307 /* ProductivityViews.swift */; };
+		30BE54FF2FCDC57E00ED4307 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54CA2FCDC57E00ED4307 /* SettingsView.swift */; };
+		30BE55002FCDC57E00ED4307 /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54CC2FCDC57E00ED4307 /* StatsView.swift */; };
+		30BE55012FCDC57E00ED4307 /* TasksView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54CE2FCDC57E00ED4307 /* TasksView.swift */; };
+		30BE55022FCDC57E00ED4307 /* TasksViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54CF2FCDC57E00ED4307 /* TasksViewModel.swift */; };
+		30BE55032FCDC57E00ED4307 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54D22FCDC57E00ED4307 /* MainTabView.swift */; };
+		30BE55042FCDC57E00ED4307 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54D62FCDC57E00ED4307 /* AppDelegate.swift */; };
+		30BE55052FCDC57E00ED4307 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54D82FCDC57E00ED4307 /* ContentView.swift */; };
+		30BE55062FCDC57E00ED4307 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54DE2FCDC57E00ED4307 /* SceneDelegate.swift */; };
+		30BE55072FCDC57E00ED4307 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30BE54DF2FCDC57E00ED4307 /* ViewController.swift */; };
+		30BE55082FCDC57E00ED4307 /* privacy_policy.md in Resources */ = {isa = PBXBuildFile; fileRef = 30BE54D42FCDC57E00ED4307 /* privacy_policy.md */; };
+		30BE55092FCDC57E00ED4307 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 30BE54D72FCDC57E00ED4307 /* Assets.xcassets */; };
+		30BE550B2FCDC57E00ED4307 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 30BE54DB2FCDC57E00ED4307 /* LaunchScreen.storyboard */; };
+		30BE550C2FCDC57E00ED4307 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 30BE54DD2FCDC57E00ED4307 /* Main.storyboard */; };
+/* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		30BE52FC2FCCEB9700ED4307 /* 198SolavexGarden.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = 198SolavexGarden.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		30BE549F2FCDC57E00ED4307 /* AchievementBannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AchievementBannerView.swift; sourceTree = "<group>"; };
+		30BE54A02FCDC57E00ED4307 /* BackgroundPatternView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundPatternView.swift; sourceTree = "<group>"; };
+		30BE54A12FCDC57E00ED4307 /* CommonComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommonComponents.swift; sourceTree = "<group>"; };
+		30BE54A22FCDC57E00ED4307 /* CustomCells.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomCells.swift; sourceTree = "<group>"; };
+		30BE54A32FCDC57E00ED4307 /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
+		30BE54A42FCDC57E00ED4307 /* ShakeEffect.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShakeEffect.swift; sourceTree = "<group>"; };
+		30BE54A62FCDC57E00ED4307 /* NotificationNames.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationNames.swift; sourceTree = "<group>"; };
+		30BE54A82FCDC57E00ED4307 /* AppLinks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLinks.swift; sourceTree = "<group>"; };
+		30BE54A92FCDC57E00ED4307 /* DateHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateHelpers.swift; sourceTree = "<group>"; };
+		30BE54AB2FCDC57E00ED4307 /* Achievement.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Achievement.swift; sourceTree = "<group>"; };
+		30BE54AC2FCDC57E00ED4307 /* FocusPreset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusPreset.swift; sourceTree = "<group>"; };
+		30BE54AD2FCDC57E00ED4307 /* FocusSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusSession.swift; sourceTree = "<group>"; };
+		30BE54AE2FCDC57E00ED4307 /* Habit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Habit.swift; sourceTree = "<group>"; };
+		30BE54AF2FCDC57E00ED4307 /* HabitCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitCategory.swift; sourceTree = "<group>"; };
+		30BE54B02FCDC57E00ED4307 /* SubTaskItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubTaskItem.swift; sourceTree = "<group>"; };
+		30BE54B12FCDC57E00ED4307 /* TaskItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskItem.swift; sourceTree = "<group>"; };
+		30BE54B22FCDC57E00ED4307 /* TaskRecurrence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskRecurrence.swift; sourceTree = "<group>"; };
+		30BE54B32FCDC57E00ED4307 /* TaskTemplate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskTemplate.swift; sourceTree = "<group>"; };
+		30BE54B52FCDC57E00ED4307 /* HapticManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticManager.swift; sourceTree = "<group>"; };
+		30BE54B62FCDC57E00ED4307 /* SoundManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundManager.swift; sourceTree = "<group>"; };
+		30BE54B82FCDC57E00ED4307 /* AppStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStorage.swift; sourceTree = "<group>"; };
+		30BE54BB2FCDC57E00ED4307 /* FocusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusView.swift; sourceTree = "<group>"; };
+		30BE54BC2FCDC57E00ED4307 /* FocusViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusViewModel.swift; sourceTree = "<group>"; };
+		30BE54BE2FCDC57E00ED4307 /* FocusHabitsContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusHabitsContainerView.swift; sourceTree = "<group>"; };
+		30BE54C02FCDC57E00ED4307 /* HabitsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitsView.swift; sourceTree = "<group>"; };
+		30BE54C12FCDC57E00ED4307 /* HabitsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HabitsViewModel.swift; sourceTree = "<group>"; };
+		30BE54C32FCDC57E00ED4307 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		30BE54C42FCDC57E00ED4307 /* HomeWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeWidgets.swift; sourceTree = "<group>"; };
+		30BE54C62FCDC57E00ED4307 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		30BE54C82FCDC57E00ED4307 /* ProductivityViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductivityViews.swift; sourceTree = "<group>"; };
+		30BE54CA2FCDC57E00ED4307 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		30BE54CC2FCDC57E00ED4307 /* StatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsView.swift; sourceTree = "<group>"; };
+		30BE54CE2FCDC57E00ED4307 /* TasksView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TasksView.swift; sourceTree = "<group>"; };
+		30BE54CF2FCDC57E00ED4307 /* TasksViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TasksViewModel.swift; sourceTree = "<group>"; };
+		30BE54D22FCDC57E00ED4307 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		30BE54D42FCDC57E00ED4307 /* privacy_policy.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = privacy_policy.md; sourceTree = "<group>"; };
+		30BE54D62FCDC57E00ED4307 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		30BE54D72FCDC57E00ED4307 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		30BE54D82FCDC57E00ED4307 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		30BE54D92FCDC57E00ED4307 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		30BE54DA2FCDC57E00ED4307 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		30BE54DC2FCDC57E00ED4307 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		30BE54DE2FCDC57E00ED4307 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		30BE54DF2FCDC57E00ED4307 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		532E1FDC832D3B9EA5A6487B /* Pods-198SolavexGarden.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-198SolavexGarden.release.xcconfig"; path = "Target Support Files/Pods-198SolavexGarden/Pods-198SolavexGarden.release.xcconfig"; sourceTree = "<group>"; };
+		8FE487D6FEE78E7C7954B397 /* Pods_198SolavexGarden.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_198SolavexGarden.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		EFA00FAF1C8A8D410C638884 /* Pods-198SolavexGarden.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-198SolavexGarden.debug.xcconfig"; path = "Target Support Files/Pods-198SolavexGarden/Pods-198SolavexGarden.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
-
-/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		30BE530E2FCCEB9800ED4307 /* Exceptions for "198SolavexGarden" folder in "198SolavexGarden" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Info.plist,
-			);
-			target = 30BE52FB2FCCEB9700ED4307 /* 198SolavexGarden */;
-		};
-/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
-
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		30BE52FE2FCCEB9700ED4307 /* 198SolavexGarden */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				30BE530E2FCCEB9800ED4307 /* Exceptions for "198SolavexGarden" folder in "198SolavexGarden" target */,
-			);
-			path = 198SolavexGarden;
-			sourceTree = "<group>";
-		};
-/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		30BE52F92FCCEB9700ED4307 /* Frameworks */ = {
@@ -45,8 +117,10 @@
 		30BE52F32FCCEB9700ED4307 = {
 			isa = PBXGroup;
 			children = (
-				30BE52FE2FCCEB9700ED4307 /* 198SolavexGarden */,
+				30BE54E02FCDC57E00ED4307 /* 198SolavexGarden */,
 				30BE52FD2FCCEB9700ED4307 /* Products */,
+				EE61AF10287756378A9E9D65 /* Pods */,
+				470BA492EE2219EEDBFE625D /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -58,6 +132,226 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		30BE54A52FCDC57E00ED4307 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				30BE549F2FCDC57E00ED4307 /* AchievementBannerView.swift */,
+				30BE54A02FCDC57E00ED4307 /* BackgroundPatternView.swift */,
+				30BE54A12FCDC57E00ED4307 /* CommonComponents.swift */,
+				30BE54A22FCDC57E00ED4307 /* CustomCells.swift */,
+				30BE54A32FCDC57E00ED4307 /* DesignSystem.swift */,
+				30BE54A42FCDC57E00ED4307 /* ShakeEffect.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		30BE54A72FCDC57E00ED4307 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				30BE54A62FCDC57E00ED4307 /* NotificationNames.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		30BE54AA2FCDC57E00ED4307 /* Helpers */ = {
+			isa = PBXGroup;
+			children = (
+				30BE54A82FCDC57E00ED4307 /* AppLinks.swift */,
+				30BE54A92FCDC57E00ED4307 /* DateHelpers.swift */,
+			);
+			path = Helpers;
+			sourceTree = "<group>";
+		};
+		30BE54B42FCDC57E00ED4307 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				30BE54AB2FCDC57E00ED4307 /* Achievement.swift */,
+				30BE54AC2FCDC57E00ED4307 /* FocusPreset.swift */,
+				30BE54AD2FCDC57E00ED4307 /* FocusSession.swift */,
+				30BE54AE2FCDC57E00ED4307 /* Habit.swift */,
+				30BE54AF2FCDC57E00ED4307 /* HabitCategory.swift */,
+				30BE54B02FCDC57E00ED4307 /* SubTaskItem.swift */,
+				30BE54B12FCDC57E00ED4307 /* TaskItem.swift */,
+				30BE54B22FCDC57E00ED4307 /* TaskRecurrence.swift */,
+				30BE54B32FCDC57E00ED4307 /* TaskTemplate.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		30BE54B72FCDC57E00ED4307 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				30BE54B52FCDC57E00ED4307 /* HapticManager.swift */,
+				30BE54B62FCDC57E00ED4307 /* SoundManager.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		30BE54B92FCDC57E00ED4307 /* Storage */ = {
+			isa = PBXGroup;
+			children = (
+				30BE54B82FCDC57E00ED4307 /* AppStorage.swift */,
+			);
+			path = Storage;
+			sourceTree = "<group>";
+		};
+		30BE54BA2FCDC57E00ED4307 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				30BE54A52FCDC57E00ED4307 /* Components */,
+				30BE54A72FCDC57E00ED4307 /* Extensions */,
+				30BE54AA2FCDC57E00ED4307 /* Helpers */,
+				30BE54B42FCDC57E00ED4307 /* Models */,
+				30BE54B72FCDC57E00ED4307 /* Services */,
+				30BE54B92FCDC57E00ED4307 /* Storage */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		30BE54BD2FCDC57E00ED4307 /* Focus */ = {
+			isa = PBXGroup;
+			children = (
+				30BE54BB2FCDC57E00ED4307 /* FocusView.swift */,
+				30BE54BC2FCDC57E00ED4307 /* FocusViewModel.swift */,
+			);
+			path = Focus;
+			sourceTree = "<group>";
+		};
+		30BE54BF2FCDC57E00ED4307 /* FocusHabits */ = {
+			isa = PBXGroup;
+			children = (
+				30BE54BE2FCDC57E00ED4307 /* FocusHabitsContainerView.swift */,
+			);
+			path = FocusHabits;
+			sourceTree = "<group>";
+		};
+		30BE54C22FCDC57E00ED4307 /* Habits */ = {
+			isa = PBXGroup;
+			children = (
+				30BE54C02FCDC57E00ED4307 /* HabitsView.swift */,
+				30BE54C12FCDC57E00ED4307 /* HabitsViewModel.swift */,
+			);
+			path = Habits;
+			sourceTree = "<group>";
+		};
+		30BE54C52FCDC57E00ED4307 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				30BE54C32FCDC57E00ED4307 /* HomeView.swift */,
+				30BE54C42FCDC57E00ED4307 /* HomeWidgets.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		30BE54C72FCDC57E00ED4307 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				30BE54C62FCDC57E00ED4307 /* OnboardingView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		30BE54C92FCDC57E00ED4307 /* Productivity */ = {
+			isa = PBXGroup;
+			children = (
+				30BE54C82FCDC57E00ED4307 /* ProductivityViews.swift */,
+			);
+			path = Productivity;
+			sourceTree = "<group>";
+		};
+		30BE54CB2FCDC57E00ED4307 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				30BE54CA2FCDC57E00ED4307 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		30BE54CD2FCDC57E00ED4307 /* Stats */ = {
+			isa = PBXGroup;
+			children = (
+				30BE54CC2FCDC57E00ED4307 /* StatsView.swift */,
+			);
+			path = Stats;
+			sourceTree = "<group>";
+		};
+		30BE54D02FCDC57E00ED4307 /* Tasks */ = {
+			isa = PBXGroup;
+			children = (
+				30BE54CE2FCDC57E00ED4307 /* TasksView.swift */,
+				30BE54CF2FCDC57E00ED4307 /* TasksViewModel.swift */,
+			);
+			path = Tasks;
+			sourceTree = "<group>";
+		};
+		30BE54D12FCDC57E00ED4307 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				30BE54BD2FCDC57E00ED4307 /* Focus */,
+				30BE54BF2FCDC57E00ED4307 /* FocusHabits */,
+				30BE54C22FCDC57E00ED4307 /* Habits */,
+				30BE54C52FCDC57E00ED4307 /* Home */,
+				30BE54C72FCDC57E00ED4307 /* Onboarding */,
+				30BE54C92FCDC57E00ED4307 /* Productivity */,
+				30BE54CB2FCDC57E00ED4307 /* Settings */,
+				30BE54CD2FCDC57E00ED4307 /* Stats */,
+				30BE54D02FCDC57E00ED4307 /* Tasks */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		30BE54D32FCDC57E00ED4307 /* Navigation */ = {
+			isa = PBXGroup;
+			children = (
+				30BE54D22FCDC57E00ED4307 /* MainTabView.swift */,
+			);
+			path = Navigation;
+			sourceTree = "<group>";
+		};
+		30BE54D52FCDC57E00ED4307 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				30BE54D42FCDC57E00ED4307 /* privacy_policy.md */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		30BE54E02FCDC57E00ED4307 /* 198SolavexGarden */ = {
+			isa = PBXGroup;
+			children = (
+				30BE54BA2FCDC57E00ED4307 /* Core */,
+				30BE54D12FCDC57E00ED4307 /* Features */,
+				30BE54D32FCDC57E00ED4307 /* Navigation */,
+				30BE54D52FCDC57E00ED4307 /* Resources */,
+				30BE54D62FCDC57E00ED4307 /* AppDelegate.swift */,
+				30BE54D72FCDC57E00ED4307 /* Assets.xcassets */,
+				30BE54D82FCDC57E00ED4307 /* ContentView.swift */,
+				30BE54D92FCDC57E00ED4307 /* Info.plist */,
+				30BE54DB2FCDC57E00ED4307 /* LaunchScreen.storyboard */,
+				30BE54DD2FCDC57E00ED4307 /* Main.storyboard */,
+				30BE54DE2FCDC57E00ED4307 /* SceneDelegate.swift */,
+				30BE54DF2FCDC57E00ED4307 /* ViewController.swift */,
+			);
+			path = 198SolavexGarden;
+			sourceTree = "<group>";
+		};
+		470BA492EE2219EEDBFE625D /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				8FE487D6FEE78E7C7954B397 /* Pods_198SolavexGarden.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		EE61AF10287756378A9E9D65 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				EFA00FAF1C8A8D410C638884 /* Pods-198SolavexGarden.debug.xcconfig */,
+				532E1FDC832D3B9EA5A6487B /* Pods-198SolavexGarden.release.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -65,6 +359,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 30BE530F2FCCEB9800ED4307 /* Build configuration list for PBXNativeTarget "198SolavexGarden" */;
 			buildPhases = (
+				16958D9AC81403A89A1C165A /* [CP] Check Pods Manifest.lock */,
 				30BE52F82FCCEB9700ED4307 /* Sources */,
 				30BE52F92FCCEB9700ED4307 /* Frameworks */,
 				30BE52FA2FCCEB9700ED4307 /* Resources */,
@@ -73,12 +368,7 @@
 			);
 			dependencies = (
 			);
-			fileSystemSynchronizedGroups = (
-				30BE52FE2FCCEB9700ED4307 /* 198SolavexGarden */,
-			);
 			name = 198SolavexGarden;
-			packageProductDependencies = (
-			);
 			productName = 198SolavexGarden;
 			productReference = 30BE52FC2FCCEB9700ED4307 /* 198SolavexGarden.app */;
 			productType = "com.apple.product-type.application";
@@ -99,6 +389,7 @@
 				};
 			};
 			buildConfigurationList = 30BE52F72FCCEB9700ED4307 /* Build configuration list for PBXProject "198SolavexGarden" */;
+			compatibilityVersion = "Xcode 15.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -106,8 +397,6 @@
 				Base,
 			);
 			mainGroup = 30BE52F32FCCEB9700ED4307;
-			minimizedProjectReferenceProxies = 1;
-			preferredProjectObjectVersion = 77;
 			productRefGroup = 30BE52FD2FCCEB9700ED4307 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -122,24 +411,112 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				30BE55082FCDC57E00ED4307 /* privacy_policy.md in Resources */,
+				30BE55092FCDC57E00ED4307 /* Assets.xcassets in Resources */,
+				30BE550B2FCDC57E00ED4307 /* LaunchScreen.storyboard in Resources */,
+				30BE550C2FCDC57E00ED4307 /* Main.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		16958D9AC81403A89A1C165A /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-198SolavexGarden-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		30BE52F82FCCEB9700ED4307 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				30BE54E12FCDC57E00ED4307 /* AchievementBannerView.swift in Sources */,
+				30BE54E22FCDC57E00ED4307 /* BackgroundPatternView.swift in Sources */,
+				30BE54E32FCDC57E00ED4307 /* CommonComponents.swift in Sources */,
+				30BE54E42FCDC57E00ED4307 /* CustomCells.swift in Sources */,
+				30BE54E52FCDC57E00ED4307 /* DesignSystem.swift in Sources */,
+				30BE54E62FCDC57E00ED4307 /* ShakeEffect.swift in Sources */,
+				30BE54E72FCDC57E00ED4307 /* NotificationNames.swift in Sources */,
+				30BE54E82FCDC57E00ED4307 /* AppLinks.swift in Sources */,
+				30BE54E92FCDC57E00ED4307 /* DateHelpers.swift in Sources */,
+				30BE54EA2FCDC57E00ED4307 /* Achievement.swift in Sources */,
+				30BE54EB2FCDC57E00ED4307 /* FocusPreset.swift in Sources */,
+				30BE54EC2FCDC57E00ED4307 /* FocusSession.swift in Sources */,
+				30BE54ED2FCDC57E00ED4307 /* Habit.swift in Sources */,
+				30BE54EE2FCDC57E00ED4307 /* HabitCategory.swift in Sources */,
+				30BE54EF2FCDC57E00ED4307 /* SubTaskItem.swift in Sources */,
+				30BE54F02FCDC57E00ED4307 /* TaskItem.swift in Sources */,
+				30BE54F12FCDC57E00ED4307 /* TaskRecurrence.swift in Sources */,
+				30BE54F22FCDC57E00ED4307 /* TaskTemplate.swift in Sources */,
+				30BE54F32FCDC57E00ED4307 /* HapticManager.swift in Sources */,
+				30BE54F42FCDC57E00ED4307 /* SoundManager.swift in Sources */,
+				30BE54F52FCDC57E00ED4307 /* AppStorage.swift in Sources */,
+				30BE54F62FCDC57E00ED4307 /* FocusView.swift in Sources */,
+				30BE54F72FCDC57E00ED4307 /* FocusViewModel.swift in Sources */,
+				30BE54F82FCDC57E00ED4307 /* FocusHabitsContainerView.swift in Sources */,
+				30BE54F92FCDC57E00ED4307 /* HabitsView.swift in Sources */,
+				30BE54FA2FCDC57E00ED4307 /* HabitsViewModel.swift in Sources */,
+				30BE54FB2FCDC57E00ED4307 /* HomeView.swift in Sources */,
+				30BE54FC2FCDC57E00ED4307 /* HomeWidgets.swift in Sources */,
+				30BE54FD2FCDC57E00ED4307 /* OnboardingView.swift in Sources */,
+				30BE54FE2FCDC57E00ED4307 /* ProductivityViews.swift in Sources */,
+				30BE54FF2FCDC57E00ED4307 /* SettingsView.swift in Sources */,
+				30BE55002FCDC57E00ED4307 /* StatsView.swift in Sources */,
+				30BE55012FCDC57E00ED4307 /* TasksView.swift in Sources */,
+				30BE55022FCDC57E00ED4307 /* TasksViewModel.swift in Sources */,
+				30BE55032FCDC57E00ED4307 /* MainTabView.swift in Sources */,
+				30BE55042FCDC57E00ED4307 /* AppDelegate.swift in Sources */,
+				30BE55052FCDC57E00ED4307 /* ContentView.swift in Sources */,
+				30BE55062FCDC57E00ED4307 /* SceneDelegate.swift in Sources */,
+				30BE55072FCDC57E00ED4307 /* ViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXVariantGroup section */
+		30BE54DB2FCDC57E00ED4307 /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				30BE54DA2FCDC57E00ED4307 /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+		30BE54DD2FCDC57E00ED4307 /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				30BE54DC2FCDC57E00ED4307 /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
 /* Begin XCBuildConfiguration section */
 		30BE53102FCCEB9800ED4307 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = EFA00FAF1C8A8D410C638884 /* Pods-198SolavexGarden.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -147,30 +524,40 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = 198SolavexGarden/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Solavex Garden";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleLightContent;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "home.-98SolavexGarden";
+				PRODUCT_BUNDLE_IDENTIFIER = com.ank.s0l4v3xg5rd3n;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
 		30BE53112FCCEB9800ED4307 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 532E1FDC832D3B9EA5A6487B /* Pods-198SolavexGarden.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -178,25 +565,34 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = 198SolavexGarden/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Solavex Garden";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleLightContent;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "home.-98SolavexGarden";
+				PRODUCT_BUNDLE_IDENTIFIER = com.ank.s0l4v3xg5rd3n;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
