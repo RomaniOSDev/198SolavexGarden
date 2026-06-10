@@ -30,9 +30,9 @@ struct FocusView: View {
 
                         if !viewModel.hasStarted {
                             EmptyStateView(
-                                icon: "hourglass",
-                                title: "Start Your First Focus Session",
-                                subtitle: "Tap Start Focus to begin your Pomodoro session."
+                                icon: "sun.max",
+                                title: "Bring Sunlight to Your Garden",
+                                subtitle: "Tap Start Session to begin a sunlight block for your plants."
                             )
                         }
 
@@ -59,7 +59,7 @@ struct FocusView: View {
                     SuccessCheckmarkView(isVisible: $viewModel.showSuccessCheckmark)
                 }
             }
-            .navigationTitle("Focus Cycle Tracker")
+            .navigationTitle("Sun Sessions")
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(Color("AppBackground"), for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
@@ -95,7 +95,7 @@ struct FocusView: View {
                 HStack {
                     IconCircle(icon: "target", size: 36, color: Color("AppAccent"))
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Daily Focus Goal")
+                        Text("Daily Sunlight Goal")
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(Color("AppTextPrimary"))
                         Text("\(viewModel.todayFocusMinutes) of \(viewModel.dailyGoalMinutes) minutes")
@@ -191,7 +191,7 @@ struct FocusView: View {
     private var controlButtons: some View {
         HStack(spacing: 12) {
             Button { viewModel.startSession(type: .work) } label: {
-                Label("Start Focus", systemImage: "play.fill")
+                Label("Start Session", systemImage: "sun.max.fill")
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(PrimaryButtonStyle())
@@ -274,7 +274,7 @@ struct FocusSettingsSheet: View {
                 .padding(16)
             }
             .background(Color("AppBackground"))
-            .navigationTitle("Cycle Settings")
+            .navigationTitle("Sunlight Settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
@@ -363,7 +363,7 @@ struct FocusHistoryView: View {
             ZStack {
                 Color("AppBackground").ignoresSafeArea()
                 if store.completedSessions.isEmpty {
-                    EmptyStateView(icon: "clock.arrow.circlepath", title: "No sessions yet", subtitle: "Complete a focus session to see logs here.")
+                    EmptyStateView(icon: "sun.max", title: "No sunlight yet", subtitle: "Complete a sun session to see your logs here.")
                 } else {
                     ScrollView {
                         LazyVStack(spacing: 10) {
@@ -382,7 +382,7 @@ struct FocusHistoryView: View {
                     }
                 }
             }
-            .navigationTitle("Session Logs")
+            .navigationTitle("Sunlight Logs")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
@@ -411,7 +411,7 @@ struct FocusStatisticsView: View {
 
                         AppCard(accent: Color("AppAccent")) {
                             VStack(alignment: .leading, spacing: 12) {
-                                Text("Focus Minutes — 7 Days")
+                                Text("Sunlight — 7 Days")
                                     .font(.subheadline.weight(.semibold))
                                     .foregroundStyle(Color("AppTextPrimary"))
                                 WeeklyStreakChart(counts: store.focusMinutesByDay())
@@ -422,7 +422,7 @@ struct FocusStatisticsView: View {
                     .padding(16)
                 }
             }
-            .navigationTitle("Focus Statistics")
+            .navigationTitle("Sunlight Stats")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {

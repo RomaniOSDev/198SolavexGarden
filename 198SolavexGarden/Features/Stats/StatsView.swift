@@ -23,7 +23,7 @@ struct StatsView: View {
 
                         WeeklyReportView()
 
-                        SectionHeader(title: "Achievements")
+                        SectionHeader(title: "Species Discovered")
                             .padding(.horizontal, 16)
 
                         LazyVGrid(columns: columns, spacing: 12) {
@@ -40,7 +40,7 @@ struct StatsView: View {
                     .tabBarScrollPadding()
                 }
             }
-            .navigationTitle("Stats")
+            .navigationTitle("Harvest")
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(Color("AppBackground"), for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
@@ -55,10 +55,10 @@ struct StatsView: View {
             VStack(spacing: 16) {
                 HStack {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("Your Progress")
+                        Text("Garden Progress")
                             .font(.headline)
                             .foregroundStyle(Color("AppTextPrimary"))
-                        Text("\(store.achievementsUnlocked.count) of \(Achievement.all.count) achievements")
+                        Text("\(store.achievementsUnlocked.count) of \(Achievement.all.count) species discovered")
                             .font(.caption)
                             .foregroundStyle(Color("AppTextSecondary"))
                     }
@@ -71,8 +71,8 @@ struct StatsView: View {
                     )
                 }
                 MetricsRow(tiles: [
-                    ("checkmark.circle.fill", "\(store.tasksCompleted)", "Tasks", Color("AppPrimary")),
-                    ("timer", "\(store.totalFocusSeconds / 60)m", "Focus", Color("AppAccent")),
+                    ("leaf.fill", "\(store.tasksCompleted)", "Seeds", Color("AppPrimary")),
+                    ("sun.max.fill", "\(store.totalFocusSeconds / 60)m", "Sunlight", Color("AppAccent")),
                     ("flame.fill", "\(store.streakDays)d", "Streak", Color("AppPrimary"))
                 ])
             }
@@ -82,10 +82,10 @@ struct StatsView: View {
 
     private var productivityActions: some View {
         HStack(spacing: 12) {
-            actionTile(icon: "sun.max.fill", title: "Daily Plan", color: Color("AppPrimary")) {
+            actionTile(icon: "sun.max.fill", title: "Plan Seeds", color: Color("AppPrimary")) {
                 showDailyPlanning = true
             }
-            actionTile(icon: "moon.stars.fill", title: "Day Review", color: Color("AppAccent")) {
+            actionTile(icon: "moon.stars.fill", title: "Garden Review", color: Color("AppAccent")) {
                 showEndOfDayReview = true
             }
         }

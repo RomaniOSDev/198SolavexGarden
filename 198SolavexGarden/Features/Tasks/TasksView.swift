@@ -18,17 +18,17 @@ struct TasksView: View {
 
                         dueFilterChips
 
-                        StyledSearchBar(text: $viewModel.searchText, placeholder: "Search tasks...")
+                        StyledSearchBar(text: $viewModel.searchText, placeholder: "Search seeds...")
                             .padding(.horizontal, 16)
 
                         statusSegment
 
                         if viewModel.filteredTasks.isEmpty {
                             EmptyStateView(
-                                icon: "note.text.badge.plus",
-                                title: "No tasks yet",
-                                subtitle: "Create a task or pick a template to get started.",
-                                buttonTitle: "Add Task"
+                                icon: "leaf",
+                                title: "No seeds yet",
+                                subtitle: "Plant your first seed or pick a garden template to get started.",
+                                buttonTitle: "Plant Seed"
                             ) { showAddSheet = true }
                         } else {
                             LazyVStack(spacing: 10) {
@@ -69,7 +69,7 @@ struct TasksView: View {
                     .padding(.trailing, 20)
                     .padding(.bottom, TabBarMetrics.floatingButtonLift)
             }
-            .navigationTitle("Tasks")
+            .navigationTitle("Seed Bed")
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(Color("AppBackground"), for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
@@ -113,7 +113,7 @@ struct TasksView: View {
 
     private var dailyPlanCard: some View {
         VStack(alignment: .leading, spacing: 10) {
-            SectionHeader(title: "Today's Plan", action: nil, onAction: nil)
+            SectionHeader(title: "Today's Planting", action: nil, onAction: nil)
             ForEach(Array(store.dailyPlanTasks.enumerated()), id: \.element.id) { index, task in
                 HStack(spacing: 10) {
                     Text("\(index + 1)")
@@ -192,14 +192,14 @@ enum TaskFormMode {
 
     var title: String {
         switch self {
-        case .add: return "New Task"
-        case .edit: return "Edit Task"
+        case .add: return "New Seed"
+        case .edit: return "Edit Seed"
         }
     }
 
     func buildDraft() -> TaskItem {
         switch self {
-        case .add: return TaskItem(title: "", category: "Personal")
+        case .add: return TaskItem(title: "", category: "Garden Bed")
         case .edit(let task): return task
         }
     }
@@ -229,7 +229,7 @@ struct TaskFormSheet: View {
             ScrollView {
                 VStack(spacing: 16) {
                     formSection(title: "Title") {
-                        TextField("Task title", text: $draft.title)
+                        TextField("Seed title", text: $draft.title)
                             .shake($shakeField)
                             .foregroundStyle(Color("AppTextPrimary"))
                         if showError {
@@ -370,7 +370,7 @@ struct TaskTemplatesSheet: View {
                 .padding(16)
             }
             .background(Color("AppBackground"))
-            .navigationTitle("Templates")
+            .navigationTitle("Garden Templates")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {

@@ -11,20 +11,20 @@ enum AppTab: Int, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .home: return "Home"
-        case .tasks: return "Tasks"
-        case .focusHabits: return "Focus"
-        case .stats: return "Stats"
+        case .home: return "Garden"
+        case .tasks: return "Seeds"
+        case .focusHabits: return "Grow"
+        case .stats: return "Harvest"
         case .settings: return "Settings"
         }
     }
 
     var icon: String {
         switch self {
-        case .home: return "house.fill"
-        case .tasks: return "checklist"
-        case .focusHabits: return "timer"
-        case .stats: return "chart.bar.fill"
+        case .home: return "leaf.fill"
+        case .tasks: return "leaf.arrow.circlepath"
+        case .focusHabits: return "sun.max.fill"
+        case .stats: return "basket.fill"
         case .settings: return "gearshape.fill"
         }
     }

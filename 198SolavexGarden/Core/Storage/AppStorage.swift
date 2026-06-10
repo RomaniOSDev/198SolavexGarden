@@ -46,6 +46,7 @@ final class AppDataStore: ObservableObject {
         static let lastReviewDate = "lastReviewDate"
         static let focusPresets = "focusPresets"
         static let dismissedHabitReminderDate = "dismissedHabitReminderDate"
+        static let gardenRemindersEnabled = "gardenRemindersEnabled"
     }
 
     @Published var hasSeenOnboarding: Bool {
@@ -166,11 +167,24 @@ final class AppDataStore: ObservableObject {
         didSet { saveOptionalDate(dismissedHabitReminderDate, forKey: Keys.dismissedHabitReminderDate) }
     }
 
+    @Published var gardenRemindersEnabled: Bool {
+        didSet {
+            defaults.set(gardenRemindersEnabled, forKey: Keys.gardenRemindersEnabled)
+            if gardenRemindersEnabled {
+                GardenNotificationService.scheduleDailyWaterReminder()
+            } else {
+                GardenNotificationService.cancelAll()
+            }
+        }
+    }
+
     @Published var pendingAchievement: Achievement?
 
     private var achievementQueue: [Achievement] = []
 
-    static let taskCategories = ["Personal", "Work", "Health", "Shopping", "Other"]
+    static let taskCategories = ["Garden Bed", "Greenhouse", "Wellness", "Creative", "Other"]
+
+    var gardenState: GardenState { GardenState.from(store: self) }
 
     init() {
         hasSeenOnboarding = defaults.bool(forKey: Keys.hasSeenOnboarding)
@@ -187,7 +201,7 @@ final class AppDataStore: ObservableObject {
 
         achievementsUnlocked = Self.loadDateDictionary(forKey: Keys.achievementsUnlocked, decoder: decoder) ?? [:]
         tasks = Self.load([TaskItem].self, forKey: Keys.tasks, decoder: decoder) ?? []
-        defaultCategory = defaults.string(forKey: Keys.defaultCategory) ?? "Personal"
+        defaultCategory = defaults.string(forKey: Keys.defaultCategory) ?? "Garden Bed"
         tasksCompleted = defaults.integer(forKey: Keys.tasksCompleted)
         focusDurationSec = defaults.object(forKey: Keys.focusDurationSec) as? Int ?? 1500
         breakDurationSec = defaults.object(forKey: Keys.breakDurationSec) as? Int ?? 300
@@ -214,6 +228,7 @@ final class AppDataStore: ObservableObject {
         lastReviewDate = Self.loadOptionalDate(forKey: Keys.lastReviewDate)
         focusPresets = Self.load([FocusPreset].self, forKey: Keys.focusPresets, decoder: decoder) ?? FocusPreset.defaults
         dismissedHabitReminderDate = Self.loadOptionalDate(forKey: Keys.dismissedHabitReminderDate)
+        gardenRemindersEnabled = defaults.bool(forKey: Keys.gardenRemindersEnabled)
 
         NotificationCenter.default.addObserver(
             self,
@@ -664,7 +679,7 @@ final class AppDataStore: ObservableObject {
         lastActivityDate = nil
         achievementsUnlocked = [:]
         tasks = []
-        defaultCategory = "Personal"
+        defaultCategory = "Garden Bed"
         tasksCompleted = 0
         focusDurationSec = 1500
         breakDurationSec = 300
@@ -684,6 +699,8 @@ final class AppDataStore: ObservableObject {
         lastReviewDate = nil
         focusPresets = FocusPreset.defaults
         dismissedHabitReminderDate = nil
+        gardenRemindersEnabled = false
+        GardenNotificationService.cancelAll()
         pendingAchievement = nil
         achievementQueue = []
     }

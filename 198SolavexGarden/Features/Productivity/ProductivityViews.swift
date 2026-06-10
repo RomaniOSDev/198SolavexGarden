@@ -17,10 +17,10 @@ struct DailyPlanningView: View {
                             HStack(spacing: 12) {
                                 IconCircle(icon: "sun.max.fill", size: 44, color: Color("AppPrimary"))
                                 VStack(alignment: .leading, spacing: 4) {
-                                    Text("Morning Planning")
+                                    Text("Morning Planting")
                                         .font(.headline)
                                         .foregroundStyle(Color("AppTextPrimary"))
-                                    Text("Choose up to 3 priorities for today")
+                                    Text("Choose up to 3 seeds to plant today")
                                         .font(.caption)
                                         .foregroundStyle(Color("AppTextSecondary"))
                                 }
@@ -30,9 +30,9 @@ struct DailyPlanningView: View {
 
                         if availableTasks.isEmpty {
                             EmptyStateView(
-                                icon: "tray",
-                                title: "No tasks available",
-                                subtitle: "Add some tasks first, then plan your day."
+                                icon: "leaf",
+                                title: "No seeds available",
+                                subtitle: "Plant some seeds first, then plan your garden bed."
                             )
                         } else {
                             LazyVStack(spacing: 10) {
@@ -49,7 +49,7 @@ struct DailyPlanningView: View {
                     .padding(.vertical, 16)
                 }
             }
-            .navigationTitle("Daily Planning")
+            .navigationTitle("Today's Planting")
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(Color("AppBackground"), for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
@@ -59,7 +59,7 @@ struct DailyPlanningView: View {
                     Button("Later") { dismiss() }.foregroundStyle(Color("AppTextSecondary"))
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save Plan") { savePlan() }
+                    Button("Save Seeds") { savePlan() }
                         .foregroundStyle(Color("AppPrimary"))
                         .disabled(selectedIDs.isEmpty)
                 }
@@ -97,10 +97,10 @@ struct EndOfDayReviewView: View {
                             HStack(spacing: 12) {
                                 IconCircle(icon: "moon.stars.fill", size: 44, color: Color("AppAccent"))
                                 VStack(alignment: .leading, spacing: 4) {
-                                    Text("End of Day Review")
+                                    Text("Evening Garden Review")
                                         .font(.headline)
                                         .foregroundStyle(Color("AppTextPrimary"))
-                                    Text("Reflect on today and plan ahead")
+                                    Text("Reflect on today's growth and plan ahead")
                                         .font(.caption)
                                         .foregroundStyle(Color("AppTextSecondary"))
                                 }
@@ -108,13 +108,13 @@ struct EndOfDayReviewView: View {
                         }
                         .padding(.horizontal, 16)
 
-                        reviewSection(title: "Completed", icon: "checkmark.circle.fill", tasks: store.tasks.filter(\.isComplete), empty: "No tasks completed yet")
-                        reviewSection(title: "Still Pending", icon: "clock.fill", tasks: store.incompleteTasks(), empty: "All caught up!", showMove: true)
+                        reviewSection(title: "Harvested", icon: "checkmark.circle.fill", tasks: store.tasks.filter(\.isComplete), empty: "No seeds harvested yet")
+                        reviewSection(title: "Still Growing", icon: "clock.fill", tasks: store.incompleteTasks(), empty: "Garden is all caught up!", showMove: true)
 
                         AppCard {
                             MetricsRow(tiles: [
-                                ("timer", "\(store.todayFocusMinutes)m", "Focus", Color("AppAccent")),
-                                ("leaf.fill", "\(store.habits.filter { $0.isCompleted(on: Date()) }.count)", "Habits", Color("AppPrimary")),
+                                ("sun.max.fill", "\(store.todayFocusMinutes)m", "Sunlight", Color("AppAccent")),
+                                ("drop.fill", "\(store.habits.filter { $0.isCompleted(on: Date()) }.count)", "Watered", Color("AppPrimary")),
                                 ("flame.fill", "\(store.streakDays)d", "Streak", Color("AppPrimary"))
                             ])
                         }
@@ -123,7 +123,7 @@ struct EndOfDayReviewView: View {
                     .padding(.vertical, 16)
                 }
             }
-            .navigationTitle("Day Review")
+            .navigationTitle("Garden Review")
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(Color("AppBackground"), for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
@@ -175,7 +175,7 @@ struct WeeklyReportView: View {
         AppCard(accent: Color("AppPrimary")) {
             VStack(alignment: .leading, spacing: 16) {
                 HStack {
-                    Text("Weekly Report")
+                    Text("Weekly Growth")
                         .font(.headline)
                         .foregroundStyle(Color("AppTextPrimary"))
                     Spacer()
@@ -183,13 +183,13 @@ struct WeeklyReportView: View {
                 }
 
                 MetricsRow(tiles: [
-                    ("checkmark.circle.fill", "\(report.tasksCompleted)", "Tasks", Color("AppPrimary")),
-                    ("timer", "\(report.focusMinutes)m", "Focus", Color("AppAccent")),
-                    ("leaf.fill", "\(report.habitCheckIns)", "Habits", Color("AppPrimary"))
+                    ("leaf.fill", "\(report.tasksCompleted)", "Seeds", Color("AppPrimary")),
+                    ("sun.max.fill", "\(report.focusMinutes)m", "Sunlight", Color("AppAccent")),
+                    ("drop.fill", "\(report.habitCheckIns)", "Watered", Color("AppPrimary"))
                 ])
 
-                chartBlock(title: "Focus Minutes", data: report.dailyFocusBreakdown)
-                chartBlock(title: "Habit Check-ins", data: report.dailyTaskBreakdown)
+                chartBlock(title: "Sunlight Minutes", data: report.dailyFocusBreakdown)
+                chartBlock(title: "Daily Watering", data: report.dailyTaskBreakdown)
             }
         }
         .padding(.horizontal, 16)

@@ -26,9 +26,9 @@ struct HabitsView: View {
 
                         if viewModel.isEmpty {
                             EmptyStateView(
-                                icon: "checkmark.circle",
-                                title: "No habits yet!",
-                                subtitle: "Add your first daily routine to build consistency.",
+                                icon: "drop.fill",
+                                title: "No habits to water!",
+                                subtitle: "Add a daily watering routine to keep your garden healthy.",
                                 buttonTitle: "Add Habit"
                             ) { showAddSheet = true }
                         } else {
@@ -72,7 +72,7 @@ struct HabitsView: View {
                     SuccessCheckmarkView(isVisible: $viewModel.showSuccessCheckmark)
                 }
             }
-            .navigationTitle("Daily Routine")
+            .navigationTitle("Watering Routine")
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(Color("AppBackground"), for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)

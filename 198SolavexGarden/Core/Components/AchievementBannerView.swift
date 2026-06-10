@@ -9,7 +9,7 @@ struct AchievementBannerView: View {
             IconCircle(icon: achievement.iconName, size: 44, color: Color("AppPrimary"))
 
             VStack(alignment: .leading, spacing: 3) {
-                Text("Achievement Unlocked")
+                Text("Garden Milestone")
                     .font(.caption.weight(.medium))
                     .foregroundStyle(Color("AppTextSecondary"))
                 Text(achievement.title)

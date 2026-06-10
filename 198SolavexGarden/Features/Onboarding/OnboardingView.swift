@@ -8,6 +8,7 @@ struct OnboardingPageData: Identifiable {
     let imageName: String
     let accent: Color
     let features: [(icon: String, label: String)]
+    let tagline: String
 }
 
 struct OnboardingView: View {
@@ -17,42 +18,45 @@ struct OnboardingView: View {
     private let pages: [OnboardingPageData] = [
         OnboardingPageData(
             id: 0,
-            headline: "Boost Productivity",
-            description: "Discover how to streamline your tasks and routines with focused work sessions.",
-            icon: "timer",
-            imageName: "widget_focus",
-            accent: Color("AppAccent"),
-            features: [
-                ("timer", "Pomodoro"),
-                ("target", "Daily goals"),
-                ("chart.line.uptrend.xyaxis", "Track progress")
-            ]
-        ),
-        OnboardingPageData(
-            id: 1,
-            headline: "Track Your Tasks",
-            description: "Easily add tasks, set priorities, due dates, and subtasks with a simple tap.",
-            icon: "checklist",
-            imageName: "widget_tasks",
-            accent: Color("AppPrimary"),
-            features: [
-                ("flag.fill", "Priorities"),
-                ("calendar", "Due dates"),
-                ("list.bullet", "Subtasks")
-            ]
-        ),
-        OnboardingPageData(
-            id: 2,
-            headline: "Get Started Now",
-            description: "Build daily habits, earn achievements, and stay consistent every single day.",
-            icon: "sparkles",
+            headline: "Welcome to Your Garden",
+            description: "Solavex Garden turns daily tasks, habits, and focus sessions into a living garden that grows with you.",
+            icon: "leaf.fill",
             imageName: "widget_habits",
             accent: Color("AppAccent"),
             features: [
-                ("flame.fill", "Streaks"),
-                ("bell.fill", "Reminders"),
-                ("star.fill", "Achievements")
-            ]
+                ("leaf.fill", "Plant seeds"),
+                ("drop.fill", "Water daily"),
+                ("sun.max.fill", "Add sunlight")
+            ],
+            tagline: "Your garden reflects your real progress"
+        ),
+        OnboardingPageData(
+            id: 1,
+            headline: "Plant Seeds & Water",
+            description: "Complete tasks to plant seeds. Check in on habits to water your plants and keep them healthy.",
+            icon: "drop.fill",
+            imageName: "widget_tasks",
+            accent: Color("AppPrimary"),
+            features: [
+                ("leaf.arrow.circlepath", "Seed bed"),
+                ("calendar", "Due dates"),
+                ("flame.fill", "Streaks")
+            ],
+            tagline: "Every action nurtures your garden"
+        ),
+        OnboardingPageData(
+            id: 2,
+            headline: "Grow with Sunlight",
+            description: "Focus sessions bring sunlight to your garden. Watch it bloom from sprouts to a flourishing paradise.",
+            icon: "sun.max.fill",
+            imageName: "widget_focus",
+            accent: Color("AppAccent"),
+            features: [
+                ("timer", "Sun sessions"),
+                ("bell.fill", "Water alerts"),
+                ("star.fill", "Species found")
+            ],
+            tagline: "Start tending your garden today"
         )
     ]
 
@@ -67,7 +71,8 @@ struct OnboardingView: View {
                             page: page,
                             step: page.id + 1,
                             totalSteps: pages.count,
-                            isActive: currentPage == page.id
+                            isActive: currentPage == page.id,
+                            showGardenPreview: page.id == 2
                         )
                         .tag(page.id)
                     }
@@ -102,8 +107,8 @@ struct OnboardingView: View {
 
             Button(action: advance) {
                 HStack(spacing: 8) {
-                    Text(currentPage == pages.count - 1 ? "Get Started" : "Next")
-                    Image(systemName: currentPage == pages.count - 1 ? "arrow.right.circle.fill" : "chevron.right")
+                    Text(currentPage == pages.count - 1 ? "Enter My Garden" : "Continue")
+                    Image(systemName: currentPage == pages.count - 1 ? "leaf.fill" : "chevron.right")
                         .font(.body.weight(.semibold))
                 }
                 .frame(maxWidth: .infinity)
@@ -140,6 +145,9 @@ struct OnboardingView: View {
         if currentPage < pages.count - 1 {
             withAnimation(.easeInOut(duration: 0.3)) { currentPage += 1 }
         } else {
+            GardenNotificationService.requestAuthorization { granted in
+                store.gardenRemindersEnabled = granted
+            }
             store.hasSeenOnboarding = true
         }
     }
@@ -150,6 +158,7 @@ struct OnboardingPageView: View {
     let step: Int
     let totalSteps: Int
     let isActive: Bool
+    var showGardenPreview = false
 
     @State private var appeared = false
 
@@ -157,17 +166,24 @@ struct OnboardingPageView: View {
         ScrollView(showsIndicators: false) {
             VStack(spacing: 20) {
                 HStack {
-                    TagPill(text: "Step \(step) of \(totalSteps)", icon: "circle.grid.2x2.fill", style: .accent)
+                    TagPill(text: "Step \(step) of \(totalSteps)", icon: "leaf.fill", style: .accent)
                     Spacer()
                     IconCircle(icon: page.icon, size: 40, color: page.accent)
                 }
                 .padding(.horizontal, 24)
                 .padding(.top, 16)
 
-                OnboardingHeroBanner(page: page)
-                    .padding(.horizontal, 24)
-                    .scaleEffect(appeared ? 1 : 0.92)
-                    .opacity(appeared ? 1 : 0)
+                if showGardenPreview {
+                    GardenSceneView(state: previewGardenState)
+                        .padding(.horizontal, 24)
+                        .scaleEffect(appeared ? 1 : 0.92)
+                        .opacity(appeared ? 1 : 0)
+                } else {
+                    OnboardingHeroBanner(page: page)
+                        .padding(.horizontal, 24)
+                        .scaleEffect(appeared ? 1 : 0.92)
+                        .opacity(appeared ? 1 : 0)
+                }
 
                 featureRow
                     .padding(.horizontal, 24)
@@ -204,6 +220,19 @@ struct OnboardingPageView: View {
                 withAnimation(.spring(response: 0.45, dampingFraction: 0.72)) { appeared = true }
             }
         }
+    }
+
+    private var previewGardenState: GardenState {
+        GardenState(
+            sunlightLevel: 0.65,
+            waterLevel: 0.5,
+            soilRichness: 0.4,
+            growthStage: .sprout,
+            plantCount: 4,
+            seedsPlanted: 3,
+            speciesDiscovered: 1,
+            vitality: 0.52
+        )
     }
 
     private var featureRow: some View {
@@ -273,18 +302,12 @@ private struct OnboardingHeroBanner: View {
                 endPoint: .bottom
             )
 
-            LinearGradient(
-                colors: [Color.clear, Color("AppSurface").opacity(0.4)],
-                startPoint: .top,
-                endPoint: .bottom
-            )
-
             HStack(alignment: .bottom) {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(page.headline)
                         .font(.title3.weight(.bold))
                         .foregroundStyle(Color("AppTextPrimary"))
-                    Text("Built for your daily flow")
+                    Text(page.tagline)
                         .font(.caption)
                         .foregroundStyle(Color("AppTextSecondary"))
                 }

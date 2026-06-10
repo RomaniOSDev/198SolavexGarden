@@ -7,6 +7,8 @@ struct HomeView: View {
     @State private var showDailyPlanning = false
     @State private var showAddTask = false
 
+    private var garden: GardenState { store.gardenState }
+
     var body: some View {
         NavigationStack {
             ZStack {
@@ -14,26 +16,31 @@ struct HomeView: View {
 
                 ScrollView(showsIndicators: false) {
                     VStack(spacing: 16) {
-                        HomeHeroBanner(
-                            greeting: greetingText,
-                            dateText: formattedDate,
-                            streak: store.streakDays
-                        )
-                        .padding(.horizontal, 16)
+                        headerCard
+                            .padding(.horizontal, 16)
+
+                        GardenSceneView(state: garden)
+                            .padding(.horizontal, 16)
+                            .frame(maxWidth: 640)
+
+                        if store.tasksCompleted == 0 && store.habits.isEmpty && store.focusSessionsCompleted == 0 {
+                            GardenLegendCard(state: garden)
+                                .padding(.horizontal, 16)
+                        }
 
                         if store.shouldShowHabitReminder && !store.uncheckedHabitsToday().isEmpty {
                             habitAlert
                         }
 
                         widgetGrid
-
                         weeklySnapshot
                     }
                     .tabBarScrollPadding()
                     .padding(.top, 8)
+                    .frame(maxWidth: .infinity)
                 }
             }
-            .navigationTitle("Home")
+            .navigationTitle("My Garden")
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(Color("AppBackground"), for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
@@ -60,7 +67,42 @@ struct HomeView: View {
         }
     }
 
-    // MARK: - Widget Grid
+    private var headerCard: some View {
+        AppCard(accent: Color("AppAccent")) {
+            HStack(alignment: .center, spacing: 14) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(greetingText)
+                        .font(.title3.weight(.bold))
+                        .foregroundStyle(Color("AppTextPrimary"))
+                    Text(formattedDate)
+                        .font(.caption)
+                        .foregroundStyle(Color("AppTextSecondary"))
+                    TagPill(
+                        text: "\(garden.speciesDiscovered) species discovered",
+                        icon: "star.fill",
+                        style: .primary
+                    )
+                }
+                Spacer()
+                VStack(spacing: 4) {
+                    Image(systemName: "flame.fill")
+                        .font(.title3)
+                        .foregroundStyle(Color("AppPrimary"))
+                    Text("\(store.streakDays)d")
+                        .font(.headline.weight(.bold))
+                        .foregroundStyle(Color("AppTextPrimary"))
+                    Text("streak")
+                        .font(.caption2)
+                        .foregroundStyle(Color("AppTextSecondary"))
+                }
+                .padding(10)
+                .background(
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .fill(AppVisuals.insetWell)
+                )
+            }
+        }
+    }
 
     private var widgetGrid: some View {
         VStack(spacing: 12) {
@@ -78,11 +120,12 @@ struct HomeView: View {
             quickActionsWidget
         }
         .padding(.horizontal, 16)
+        .frame(maxWidth: 640)
     }
 
     private var focusWidget: some View {
         HomeWidgetCard(
-            title: "Focus Today",
+            title: "Sunlight Today",
             subtitle: "\(store.todayFocusMinutes)/\(store.dailyFocusGoalMinutes) min",
             imageName: "widget_focus",
             accent: Color("AppAccent"),
@@ -93,7 +136,7 @@ struct HomeView: View {
                     .tint(Color("AppAccent"))
                     .scaleEffect(y: 1.8)
                 HStack {
-                    Label("\(store.focusSessionsCompleted) sessions", systemImage: "checkmark.seal")
+                    Label("\(store.focusSessionsCompleted) sessions", systemImage: "sun.max")
                         .font(.caption2)
                         .foregroundStyle(Color("AppTextSecondary"))
                     Spacer()
@@ -107,7 +150,7 @@ struct HomeView: View {
 
     private var planWidget: some View {
         HomeWidgetCard(
-            title: "Today's Plan",
+            title: "Today's Planting",
             subtitle: planSubtitle,
             imageName: nil,
             accent: Color("AppPrimary"),
@@ -115,9 +158,9 @@ struct HomeView: View {
         ) {
             if store.dailyPlanTasks.isEmpty {
                 HStack {
-                    Image(systemName: "star")
+                    Image(systemName: "leaf")
                         .foregroundStyle(Color("AppTextSecondary"))
-                    Text("Tap to set 3 priorities")
+                    Text("Choose up to 3 seeds for today")
                         .font(.caption)
                         .foregroundStyle(Color("AppTextSecondary"))
                 }
@@ -143,7 +186,7 @@ struct HomeView: View {
 
     private var tasksWidget: some View {
         HomeWidgetCard(
-            title: "Tasks",
+            title: "Seed Bed",
             subtitle: tasksSubtitle,
             imageName: "widget_tasks",
             accent: Color("AppPrimary"),
@@ -159,7 +202,7 @@ struct HomeView: View {
 
     private var habitsWidget: some View {
         HomeWidgetCard(
-            title: "Habits",
+            title: "Watering",
             subtitle: habitsSubtitle,
             imageName: "widget_habits",
             accent: Color("AppAccent"),
@@ -167,20 +210,20 @@ struct HomeView: View {
         ) {
             let unchecked = store.uncheckedHabitsToday()
             if unchecked.isEmpty && !store.habits.isEmpty {
-                Label("All done today!", systemImage: "checkmark.circle.fill")
+                Label("Garden watered today!", systemImage: "drop.fill")
                     .font(.caption.weight(.medium))
                     .foregroundStyle(Color("AppPrimary"))
             } else if store.habits.isEmpty {
-                Text("Add your first habit")
+                Text("Add a habit to water daily")
                     .font(.caption)
                     .foregroundStyle(Color("AppTextSecondary"))
             } else {
                 VStack(spacing: 6) {
                     ForEach(unchecked.prefix(2)) { habit in
                         HStack {
-                            Circle()
-                                .stroke(Color("AppTextSecondary").opacity(0.4), lineWidth: 1.5)
-                                .frame(width: 16, height: 16)
+                            Image(systemName: "drop")
+                                .font(.caption)
+                                .foregroundStyle(Color("AppAccent"))
                             Text(habit.title)
                                 .font(.caption)
                                 .foregroundStyle(Color("AppTextPrimary"))
@@ -189,7 +232,7 @@ struct HomeView: View {
                         }
                     }
                     if unchecked.count > 2 {
-                        Text("+\(unchecked.count - 2) more")
+                        Text("+\(unchecked.count - 2) need water")
                             .font(.caption2)
                             .foregroundStyle(Color("AppTextSecondary"))
                     }
@@ -200,25 +243,23 @@ struct HomeView: View {
 
     private var streakWidget: some View {
         HomeWidgetCard(
-            title: "Activity Streak",
-            subtitle: "Keep the momentum going",
+            title: "Garden Streak",
+            subtitle: "Consistency helps your garden thrive",
             accent: Color("AppPrimary"),
             onTap: { selectedTab = .stats }
         ) {
-            HStack(spacing: 16) {
-                MetricsRow(tiles: [
-                    ("flame.fill", "\(store.streakDays)d", "Current", Color("AppPrimary")),
-                    ("trophy.fill", "\(store.longestStreak)d", "Best", Color("AppAccent")),
-                    ("star.fill", "\(store.achievementsUnlocked.count)", "Badges", Color("AppPrimary"))
-                ])
-            }
+            MetricsRow(tiles: [
+                ("flame.fill", "\(store.streakDays)d", "Current", Color("AppPrimary")),
+                ("trophy.fill", "\(store.longestStreak)d", "Best", Color("AppAccent")),
+                ("star.fill", "\(garden.speciesDiscovered)", "Species", Color("AppPrimary"))
+            ])
         }
     }
 
     private var quickActionsWidget: some View {
         HomeWidgetCard(
-            title: "Quick Actions",
-            subtitle: "Jump right in",
+            title: "Tend Garden",
+            subtitle: "Quick actions",
             accent: Color("AppAccent")
         ) {
             HomeQuickActionGrid(
@@ -232,46 +273,45 @@ struct HomeView: View {
 
     private var weeklySnapshot: some View {
         HomeWidgetCard(
-            title: "This Week",
-            subtitle: "Focus minutes by day",
+            title: "Weekly Growth",
+            subtitle: "Sunlight minutes by day",
             accent: Color("AppAccent"),
             onTap: { selectedTab = .stats }
         ) {
             MiniBarChart(values: store.focusMinutesByDay())
             HStack {
-                Text("Total: \(store.totalFocusSeconds / 60)m focus")
+                Text("Total: \(store.totalFocusSeconds / 60)m sunlight")
                     .font(.caption)
                     .foregroundStyle(Color("AppTextSecondary"))
                 Spacer()
-                Text("\(store.tasksCompleted) tasks done")
+                Text("\(store.tasksCompleted) seeds planted")
                     .font(.caption)
                     .foregroundStyle(Color("AppTextSecondary"))
             }
         }
         .padding(.horizontal, 16)
+        .frame(maxWidth: 640)
     }
 
     private var habitAlert: some View {
         InfoBanner(
-            icon: "bell.badge.fill",
-            title: "\(store.uncheckedHabitsToday().count) habits waiting",
-            message: "Check in to maintain your streak.",
-            primaryAction: "Go to Habits",
+            icon: "drop.fill",
+            title: "\(store.uncheckedHabitsToday().count) plants need water",
+            message: "Check in on your habits to keep your garden healthy.",
+            primaryAction: "Start Watering",
             onPrimary: { selectedTab = .focusHabits },
             onDismiss: { store.dismissHabitReminder() }
         )
         .padding(.horizontal, 16)
     }
 
-    // MARK: - Helpers
-
     private var greetingText: String {
         let hour = Calendar.current.component(.hour, from: Date())
         switch hour {
-        case 5..<12: return "Good Morning"
-        case 12..<17: return "Good Afternoon"
-        case 17..<22: return "Good Evening"
-        default: return "Good Night"
+        case 5..<12: return "Good Morning, Gardener"
+        case 12..<17: return "Good Afternoon, Gardener"
+        case 17..<22: return "Good Evening, Gardener"
+        default: return "Night Garden Watch"
         }
     }
 
@@ -282,18 +322,18 @@ struct HomeView: View {
     }
 
     private var planSubtitle: String {
-        store.dailyPlanTasks.isEmpty ? "Set your priorities" : "\(store.dailyPlanTasks.count) priorities set"
+        store.dailyPlanTasks.isEmpty ? "Plan your seeds" : "\(store.dailyPlanTasks.count) seeds chosen"
     }
 
     private var tasksSubtitle: String {
         let open = store.incompleteTasks().count
-        return open == 0 ? "All caught up" : "\(open) open tasks"
+        return open == 0 ? "All seeds planted" : "\(open) seeds waiting"
     }
 
     private var habitsSubtitle: String {
         let done = store.habits.filter { $0.isCompleted(on: Date()) }.count
         let total = store.habits.count
-        return total == 0 ? "Start a routine" : "\(done)/\(total) done today"
+        return total == 0 ? "Set up watering" : "\(done)/\(total) watered"
     }
 
     private func taskStatPill(value: Int, label: String, style: TagPill.TagStyle) -> some View {

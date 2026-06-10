@@ -209,10 +209,10 @@ struct HomeQuickActionGrid: View {
 
     var body: some View {
         LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
-            quickButton(icon: "plus.circle.fill", label: "Add Task", color: Color("AppPrimary"), action: onAddTask)
-            quickButton(icon: "play.circle.fill", label: "Start Focus", color: Color("AppAccent"), action: onStartFocus)
-            quickButton(icon: "leaf.circle.fill", label: "Add Habit", color: Color("AppAccent"), action: onAddHabit)
-            quickButton(icon: "sun.max.fill", label: "Daily Plan", color: Color("AppPrimary"), action: onDailyPlan)
+            quickButton(icon: "leaf.fill", label: "Plant Seed", color: Color("AppPrimary"), action: onAddTask)
+            quickButton(icon: "sun.max.fill", label: "Add Sunlight", color: Color("AppAccent"), action: onStartFocus)
+            quickButton(icon: "drop.fill", label: "Add Habit", color: Color("AppAccent"), action: onAddHabit)
+            quickButton(icon: "calendar", label: "Plan Seeds", color: Color("AppPrimary"), action: onDailyPlan)
         }
     }
 

@@ -10,36 +10,36 @@ struct TaskTemplate: Identifiable {
 
     static let all: [TaskTemplate] = [
         TaskTemplate(
-            id: "weekly_review",
-            title: "Weekly Review",
-            category: "Work",
+            id: "greenhouse_prep",
+            title: "Greenhouse Prep",
+            category: "Greenhouse",
             priority: .high,
-            notes: "Review accomplishments and plan the upcoming week.",
-            subtaskTitles: ["Review completed tasks", "Update priorities", "Plan next week goals"]
+            notes: "Prepare your workspace and plan what to grow this week.",
+            subtaskTitles: ["Clear the greenhouse bench", "Review last week's harvest", "Choose 3 seeds to plant"]
         ),
         TaskTemplate(
-            id: "morning_routine",
-            title: "Morning Routine",
-            category: "Personal",
+            id: "morning_garden",
+            title: "Morning Garden Walk",
+            category: "Garden Bed",
             priority: .medium,
-            notes: "Start the day with intention and clarity.",
-            subtaskTitles: ["Make bed", "Review today's plan", "10 min stretch"]
+            notes: "Start the day by tending your garden with intention.",
+            subtaskTitles: ["Check plant health", "Review today's seeds", "5 min stretch in fresh air"]
         ),
         TaskTemplate(
-            id: "project_kickoff",
-            title: "Project Kickoff",
-            category: "Work",
+            id: "deep_sun_session",
+            title: "Deep Sun Session",
+            category: "Creative",
             priority: .high,
-            notes: "Set up a new project with clear milestones.",
-            subtaskTitles: ["Define scope", "Set deadline", "Create first milestone"]
+            notes: "A focused block of sunlight for your most important growth work.",
+            subtaskTitles: ["Pick one seed to nurture", "Set a 25-min timer", "Note what bloomed"]
         ),
         TaskTemplate(
-            id: "inbox_zero",
-            title: "Inbox Zero",
-            category: "Work",
+            id: "bed_cleanup",
+            title: "Bed Cleanup",
+            category: "Garden Bed",
             priority: .low,
-            notes: "Process and organize pending items.",
-            subtaskTitles: ["Sort emails", "Archive old items", "Flag urgent items"]
+            notes: "Clear finished plants and make room for new seeds.",
+            subtaskTitles: ["Archive completed tasks", "Remove wilted items", "Plan tomorrow's planting"]
         )
     ]
 }

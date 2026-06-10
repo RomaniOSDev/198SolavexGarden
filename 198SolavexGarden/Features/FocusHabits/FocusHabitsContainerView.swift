@@ -6,7 +6,7 @@ struct FocusHabitsContainerView: View {
     var body: some View {
         VStack(spacing: 0) {
             CustomSegmentedControl(
-                options: ["Focus", "Habits"],
+                options: ["Sun Sessions", "Watering"],
                 selection: $selectedSegment
             )
             .padding(.horizontal, 16)
