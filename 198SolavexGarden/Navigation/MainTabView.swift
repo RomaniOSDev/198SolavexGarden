@@ -12,9 +12,9 @@ enum AppTab: Int, CaseIterable, Identifiable {
     var title: String {
         switch self {
         case .home: return "Garden"
-        case .tasks: return "Seeds"
+        case .tasks: return "Plant"
         case .focusHabits: return "Grow"
-        case .stats: return "Harvest"
+        case .stats: return "Journal"
         case .settings: return "Settings"
         }
     }
@@ -80,7 +80,10 @@ struct MainTabView: View {
                 )
                 .shadow(color: .black.opacity(0.18), radius: 8, y: -2)
         }
-        .onAppear { checkProductivityPrompts() }
+        .onAppear {
+            store.seasonWelcomeIfNeeded()
+            checkProductivityPrompts()
+        }
         .sheet(isPresented: $showDailyPlanning) { DailyPlanningView() }
         .sheet(isPresented: $showEndOfDayReview) { EndOfDayReviewView() }
     }

@@ -47,6 +47,8 @@ final class AppDataStore: ObservableObject {
         static let focusPresets = "focusPresets"
         static let dismissedHabitReminderDate = "dismissedHabitReminderDate"
         static let gardenRemindersEnabled = "gardenRemindersEnabled"
+        static let gardenJournal = "gardenJournal"
+        static let lastWiltLoggedDate = "lastWiltLoggedDate"
     }
 
     @Published var hasSeenOnboarding: Bool {
@@ -178,13 +180,38 @@ final class AppDataStore: ObservableObject {
         }
     }
 
+    @Published var gardenJournal: [GardenJournalEvent] {
+        didSet { save(gardenJournal, forKey: Keys.gardenJournal) }
+    }
+
+    @Published var pendingGardenMessage: String?
     @Published var pendingAchievement: Achievement?
 
     private var achievementQueue: [Achievement] = []
+    private var lastWiltLoggedDate: Date? {
+        didSet { saveOptionalDate(lastWiltLoggedDate, forKey: Keys.lastWiltLoggedDate) }
+    }
 
     static let taskCategories = ["Garden Bed", "Greenhouse", "Wellness", "Creative", "Other"]
 
     var gardenState: GardenState { GardenState.from(store: self) }
+
+    var unlockedSpecies: [GardenSpecies] {
+        Achievement.all.compactMap { achievement in
+            guard isAchievementUnlocked(achievement.id) else { return nil }
+            return GardenSpecies.species(forAchievementID: achievement.id)
+        }
+    }
+
+    /// Days since last garden care. 0 if cared for today or never started.
+    var missedCareDays: Int {
+        guard let last = lastActivityDate else { return 0 }
+        let lastDay = Calendar.current.startOfDay(for: last)
+        let today = Calendar.current.startOfDay(for: Date())
+        return max(0, Calendar.current.dateComponents([.day], from: lastDay, to: today).day ?? 0)
+    }
+
+    var hasSunlightToday: Bool { todayFocusMinutes > 0 }
 
     init() {
         hasSeenOnboarding = defaults.bool(forKey: Keys.hasSeenOnboarding)
@@ -229,6 +256,11 @@ final class AppDataStore: ObservableObject {
         focusPresets = Self.load([FocusPreset].self, forKey: Keys.focusPresets, decoder: decoder) ?? FocusPreset.defaults
         dismissedHabitReminderDate = Self.loadOptionalDate(forKey: Keys.dismissedHabitReminderDate)
         gardenRemindersEnabled = defaults.bool(forKey: Keys.gardenRemindersEnabled)
+        gardenJournal = Self.load([GardenJournalEvent].self, forKey: Keys.gardenJournal, decoder: decoder) ?? []
+        lastWiltLoggedDate = Self.loadOptionalDate(forKey: Keys.lastWiltLoggedDate)
+        pendingGardenMessage = nil
+
+        evaluateGardenHealthOnLaunch()
 
         NotificationCenter.default.addObserver(
             self,
@@ -345,6 +377,11 @@ final class AppDataStore: ObservableObject {
         tasks[index].isComplete = true
         tasksCompleted += 1
         handleRecurringTaskCompletion(task)
+        appendGardenJournal(
+            kind: .planted,
+            title: "Seed planted",
+            detail: "“\(task.title)” took root in your garden bed."
+        )
         recordActivity()
         checkAchievements()
     }
@@ -357,6 +394,11 @@ final class AppDataStore: ObservableObject {
             let task = tasks[index]
             tasksCompleted += 1
             handleRecurringTaskCompletion(task)
+            appendGardenJournal(
+                kind: .planted,
+                title: "Seed planted",
+                detail: "“\(task.title)” took root in your garden bed."
+            )
             recordActivity()
         }
         checkAchievements()
@@ -396,11 +438,24 @@ final class AppDataStore: ObservableObject {
     // MARK: - Focus Actions
 
     func completeFocusSession(duration: Int, type: SessionType, note: String = "") {
+        let wasWilted = missedCareDays >= 2
         let session = FocusSession(duration: duration, sessionType: type, note: note)
         completedSessions.insert(session, at: 0)
         totalSessionsCompleted += 1
         if type == .work {
             focusSessionsCompleted += 1
+            appendGardenJournal(
+                kind: .sunlight,
+                title: "Sunlight absorbed",
+                detail: "\(duration / 60) minutes of sunlight warmed your garden."
+            )
+            if wasWilted {
+                appendGardenJournal(
+                    kind: .recovered,
+                    title: "Garden recovering",
+                    detail: "Sunlight returned after \(missedCareDays) days away. Keep watering after sun sessions."
+                )
+            }
         }
         totalFocusSeconds += duration
         totalMinutesUsed = totalFocusSeconds / 60
@@ -461,19 +516,41 @@ final class AppDataStore: ObservableObject {
         streaks.removeValue(forKey: id.uuidString)
     }
 
-    func toggleHabitCheckIn(habitID: UUID, date: Date = Date()) {
-        guard let index = habits.firstIndex(where: { $0.id == habitID }) else { return }
+    /// Watering only nourishes the garden if there was sunlight today.
+    @discardableResult
+    func toggleHabitCheckIn(habitID: UUID, date: Date = Date()) -> Bool {
+        guard let index = habits.firstIndex(where: { $0.id == habitID }) else { return false }
         let key = Habit.dayKey(for: date)
         if habits[index].daysCompleted.contains(key) {
             habits[index].daysCompleted.removeAll { $0 == key }
-        } else {
-            habits[index].daysCompleted.append(key)
-            habitCheckInsCount += 1
-            habitCheckInDates.append(date)
-            updateHabitStreak(habitID: habitID)
-            recordActivity()
+            checkAchievements()
+            return true
         }
+
+        // RULE: habit watering without sunlight does not count
+        guard hasSunlightToday else {
+            pendingGardenMessage = "Complete a Sun Session first. Watering without sunlight cannot nourish your plants."
+            appendGardenJournal(
+                kind: .wateredBlocked,
+                title: "Watering blocked",
+                detail: "Tried to water “\(habits[index].title)” without sunlight today."
+            )
+            HapticManager.warning()
+            return false
+        }
+
+        habits[index].daysCompleted.append(key)
+        habitCheckInsCount += 1
+        habitCheckInDates.append(date)
+        updateHabitStreak(habitID: habitID)
+        appendGardenJournal(
+            kind: .watered,
+            title: "Garden watered",
+            detail: "“\(habits[index].title)” watered the beds after sunlight."
+        )
+        recordActivity()
         checkAchievements()
+        return true
     }
 
     func uncheckedHabitsToday() -> [Habit] {
@@ -613,6 +690,13 @@ final class AppDataStore: ObservableObject {
             if shouldUnlock(achievement) {
                 achievementsUnlocked[achievement.id] = Date()
                 newlyUnlocked.append(achievement)
+                if let species = GardenSpecies.species(forAchievementID: achievement.id) {
+                    appendGardenJournal(
+                        kind: .speciesUnlocked,
+                        title: "New species: \(species.name)",
+                        detail: species.lore
+                    )
+                }
             }
         }
 
@@ -654,6 +738,44 @@ final class AppDataStore: ObservableObject {
                 self.showNextAchievementIfNeeded()
             }
         }
+    }
+
+    // MARK: - Garden Journal
+
+    func appendGardenJournal(kind: GardenJournalKind, title: String, detail: String) {
+        let event = GardenJournalEvent(kind: kind, title: title, detail: detail)
+        gardenJournal.insert(event, at: 0)
+        if gardenJournal.count > 200 {
+            gardenJournal = Array(gardenJournal.prefix(200))
+        }
+    }
+
+    func dismissGardenMessage() {
+        pendingGardenMessage = nil
+    }
+
+    private func evaluateGardenHealthOnLaunch() {
+        let missed = missedCareDays
+        guard missed >= 2 else { return }
+        let today = DateHelpers.startOfDay()
+        if let logged = lastWiltLoggedDate, DateHelpers.isSameDay(logged, today) { return }
+        lastWiltLoggedDate = today
+        appendGardenJournal(
+            kind: .wilted,
+            title: missed >= 4 ? "Deep wilt" : "Garden wilting",
+            detail: "No care for \(missed) days. Return with a sun session, then water your habits."
+        )
+    }
+
+    func seasonWelcomeIfNeeded() {
+        let key = "seasonNote-\(GardenSeason.current.rawValue)-\(Calendar.current.component(.year, from: Date()))"
+        if defaults.bool(forKey: key) { return }
+        defaults.set(true, forKey: key)
+        appendGardenJournal(
+            kind: .seasonNote,
+            title: "\(GardenSeason.current.title) has arrived",
+            detail: "Your garden shifts with the season. Keep planting, warming, and watering."
+        )
     }
 
     // MARK: - Reset
@@ -701,6 +823,9 @@ final class AppDataStore: ObservableObject {
         dismissedHabitReminderDate = nil
         gardenRemindersEnabled = false
         GardenNotificationService.cancelAll()
+        gardenJournal = []
+        lastWiltLoggedDate = nil
+        pendingGardenMessage = nil
         pendingAchievement = nil
         achievementQueue = []
     }

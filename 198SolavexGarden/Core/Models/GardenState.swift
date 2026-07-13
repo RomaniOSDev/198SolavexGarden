@@ -1,106 +1,122 @@
 import Foundation
 import CoreGraphics
 
-enum GardenGrowthStage: Int, CaseIterable {
-    case dormant = 0
-    case seedling = 1
-    case sprout = 2
-    case blooming = 3
-    case flourishing = 4
-
-    var title: String {
-        switch self {
-        case .dormant: return "Empty Bed"
-        case .seedling: return "First Sprouts"
-        case .sprout: return "Growing Strong"
-        case .blooming: return "In Bloom"
-        case .flourishing: return "Flourishing Garden"
-        }
-    }
-
-    var icon: String {
-        switch self {
-        case .dormant: return "square.dashed"
-        case .seedling: return "leaf"
-        case .sprout: return "leaf.fill"
-        case .blooming: return "camera.macro"
-        case .flourishing: return "tree.fill"
-        }
-    }
-
-    var plantScale: CGFloat {
-        switch self {
-        case .dormant: return 0.45
-        case .seedling: return 0.6
-        case .sprout: return 0.75
-        case .blooming: return 0.9
-        case .flourishing: return 1.0
-        }
-    }
-}
-
 struct GardenState {
+    let season: GardenSeason
     let sunlightLevel: Double
     let waterLevel: Double
     let soilRichness: Double
-    let growthStage: GardenGrowthStage
-    let plantCount: Int
+    let vitality: Double
+    let health: GardenHealth
+    let missedCareDays: Int
+    let beds: [GardenBed]
     let seedsPlanted: Int
     let speciesDiscovered: Int
-    let vitality: Double
+    let canWaterToday: Bool
+    let hasSunlightToday: Bool
+    let stageTitle: String
 
-    var stageTitle: String { growthStage.title }
+    var isWilted: Bool { health == .wilted || health == .dry }
 
-    init(
-        sunlightLevel: Double,
-        waterLevel: Double,
-        soilRichness: Double,
-        growthStage: GardenGrowthStage,
-        plantCount: Int,
-        seedsPlanted: Int,
-        speciesDiscovered: Int,
-        vitality: Double
-    ) {
-        self.sunlightLevel = sunlightLevel
-        self.waterLevel = waterLevel
-        self.soilRichness = soilRichness
-        self.growthStage = growthStage
-        self.plantCount = plantCount
-        self.seedsPlanted = seedsPlanted
-        self.speciesDiscovered = speciesDiscovered
-        self.vitality = vitality
+    var growthStageIcon: String {
+        if isWilted { return "exclamationmark.triangle.fill" }
+        switch health {
+        case .thriving: return "tree.fill"
+        case .healthy: return "leaf.fill"
+        case .dry: return "drop.triangle"
+        case .wilted: return "thermometer.snowflake"
+        }
     }
 
     static func from(store: AppDataStore) -> GardenState {
-        let sunlight = store.dailyFocusProgress
-        let totalHabits = max(store.habits.count, 1)
-        let wateredToday = store.habits.filter { $0.isCompleted(on: Date()) }.count
-        let water = store.habits.isEmpty ? 0 : Double(wateredToday) / Double(totalHabits)
-        let soil = min(1.0, Double(store.tasksCompleted) / 25.0)
-        let vitality = (sunlight * 0.4) + (water * 0.35) + (soil * 0.25)
-
-        let stage: GardenGrowthStage
-        switch vitality {
-        case 0..<0.15: stage = .dormant
-        case 0.15..<0.35: stage = .seedling
-        case 0.35..<0.55: stage = .sprout
-        case 0.55..<0.75: stage = .blooming
-        default: stage = .flourishing
+        let missed = store.missedCareDays
+        let hasSun = store.todayFocusMinutes > 0
+        let effectiveWaterCount: Int
+        if hasSun {
+            effectiveWaterCount = store.habits.filter { $0.isCompleted(on: Date()) }.count
+        } else {
+            // Watering without sunlight does not nourish the garden
+            effectiveWaterCount = 0
         }
 
-        let plants = store.tasksCompleted == 0 && store.habits.isEmpty && store.focusSessionsCompleted == 0
-            ? 1
-            : min(5, max(1, store.tasksCompleted / 3 + store.habits.count / 2 + 1))
+        let totalHabits = max(store.habits.count, 1)
+        let water = store.habits.isEmpty ? 0 : Double(effectiveWaterCount) / Double(totalHabits)
+        let sunlight = store.dailyFocusProgress
+        let soil = min(1.0, Double(store.tasksCompleted) / 25.0)
+
+        var vitality = (sunlight * 0.4) + (water * 0.35) + (soil * 0.25)
+
+        // Wilt rules: 2+ missed days crush vitality
+        if missed >= 4 {
+            vitality = min(vitality, 0.12)
+        } else if missed >= 2 {
+            vitality = min(vitality, 0.28)
+        }
+
+        let health: GardenHealth
+        if missed >= 4 || vitality < 0.12 {
+            health = .wilted
+        } else if missed >= 2 || vitality < 0.3 {
+            health = .dry
+        } else if vitality >= 0.7 {
+            health = .thriving
+        } else {
+            health = .healthy
+        }
+
+        let beds = buildBeds(
+            seedsPlanted: store.tasksCompleted,
+            vitality: vitality,
+            health: health,
+            discovered: store.unlockedSpecies
+        )
+
+        let dominantStage = beds.map(\.stage).max(by: { $0.rawValue < $1.rawValue }) ?? .empty
 
         return GardenState(
+            season: GardenSeason.current,
             sunlightLevel: sunlight,
             waterLevel: water,
             soilRichness: soil,
-            growthStage: stage,
-            plantCount: plants,
+            vitality: vitality,
+            health: health,
+            missedCareDays: missed,
+            beds: beds,
             seedsPlanted: store.tasksCompleted,
-            speciesDiscovered: store.achievementsUnlocked.count,
-            vitality: vitality
+            speciesDiscovered: store.unlockedSpecies.count,
+            canWaterToday: hasSun,
+            hasSunlightToday: hasSun,
+            stageTitle: health == .wilted ? "Wilted Garden" : dominantStage.title
         )
+    }
+
+    private static func buildBeds(
+        seedsPlanted: Int,
+        vitality: Double,
+        health: GardenHealth,
+        discovered: [GardenSpecies]
+    ) -> [GardenBed] {
+        let bedCount = 5
+        let filled = min(bedCount, max(0, seedsPlanted == 0 && vitality < 0.05 ? 0 : max(1, min(bedCount, seedsPlanted / 2 + (vitality > 0.2 ? 1 : 0)))))
+
+        return (0..<bedCount).map { index in
+            guard index < filled || (seedsPlanted > 0 && index == 0) else {
+                return GardenBed(id: index, stage: .empty, health: health, speciesName: nil)
+            }
+
+            let progress = vitality + Double(index) * 0.05 + Double(min(seedsPlanted, 20)) * 0.02
+            let stage: GardenGrowthStage
+            switch progress {
+            case 0..<0.15: stage = seedsPlanted > 0 ? .seed : .empty
+            case 0.15..<0.35: stage = .sprout
+            case 0.35..<0.55: stage = .sapling
+            case 0.55..<0.75: stage = .bloom
+            default: stage = .mature
+            }
+
+            let speciesName = discovered.indices.contains(index) ? discovered[index].name : nil
+            let bedHealth: GardenHealth = (stage == .empty) ? .healthy : health
+            return GardenBed(id: index, stage: stage == .empty && seedsPlanted > index ? .seed : stage, health: bedHealth, speciesName: speciesName)
+        }
     }
 }

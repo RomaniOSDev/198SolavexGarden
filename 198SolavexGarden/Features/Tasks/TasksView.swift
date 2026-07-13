@@ -12,11 +12,33 @@ struct TasksView: View {
 
                 ScrollView {
                     VStack(spacing: 16) {
+                        AppCard(accent: Color("AppPrimary")) {
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text("Planting Bed")
+                                    .font(.subheadline.weight(.bold))
+                                    .foregroundStyle(Color("AppTextPrimary"))
+                                Text("Seeds are intentions you plant. Completing one fills a garden plot — this is not a classic todo list.")
+                                    .font(.caption)
+                                    .foregroundStyle(Color("AppTextSecondary"))
+                                HStack(spacing: 8) {
+                                    TagPill(text: "\(store.tasksCompleted) planted", icon: "leaf.fill", style: .primary)
+                                    TagPill(text: "\(store.incompleteTasks().count) waiting", icon: "circle.dashed", style: .accent)
+                                }
+                            }
+                        }
+                        .padding(.horizontal, 16)
+
+                        GardenArtBanner(
+                            imageName: GardenArt.planting,
+                            height: 120,
+                            title: "Plant a Seed",
+                            subtitle: "Each planted intention grows a plot"
+                        )
+                        .padding(.horizontal, 16)
+
                         if !store.dailyPlanTasks.isEmpty {
                             dailyPlanCard
                         }
-
-                        dueFilterChips
 
                         StyledSearchBar(text: $viewModel.searchText, placeholder: "Search seeds...")
                             .padding(.horizontal, 16)
@@ -26,8 +48,8 @@ struct TasksView: View {
                         if viewModel.filteredTasks.isEmpty {
                             EmptyStateView(
                                 icon: "leaf",
-                                title: "No seeds yet",
-                                subtitle: "Plant your first seed or pick a garden template to get started.",
+                                title: "Empty planting bed",
+                                subtitle: "Add a seed to plant. When you plant it, a plot appears in your living garden.",
                                 buttonTitle: "Plant Seed"
                             ) { showAddSheet = true }
                         } else {
@@ -42,14 +64,14 @@ struct TasksView: View {
                                     .contextMenu {
                                         if !task.isComplete {
                                             Button { viewModel.completeTask(task) } label: {
-                                                Label("Complete", systemImage: "checkmark")
+                                                Label("Plant", systemImage: "leaf.fill")
                                             }
                                         }
                                         Button { viewModel.editingTask = task } label: {
                                             Label("Edit", systemImage: "pencil")
                                         }
                                         Button(role: .destructive) { viewModel.deleteTask(task) } label: {
-                                            Label("Delete", systemImage: "trash")
+                                            Label("Remove", systemImage: "trash")
                                         }
                                     }
                                 }
@@ -69,7 +91,7 @@ struct TasksView: View {
                     .padding(.trailing, 20)
                     .padding(.bottom, TabBarMetrics.floatingButtonLift)
             }
-            .navigationTitle("Seed Bed")
+            .navigationTitle("Planting")
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(Color("AppBackground"), for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)

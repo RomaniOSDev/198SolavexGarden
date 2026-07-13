@@ -12,11 +12,40 @@ struct HabitsView: View {
 
                 ScrollView {
                     VStack(spacing: 16) {
+                        if let message = store.pendingGardenMessage {
+                            GardenBlockedBanner(message: message) {
+                                store.dismissGardenMessage()
+                            }
+                            .padding(.horizontal, 16)
+                        }
+
+                        AppCard(accent: Color("AppAccent")) {
+                            VStack(alignment: .leading, spacing: 8) {
+                                Text(store.hasSunlightToday ? "Sunlight is active — watering nourishes plants" : "Need sunlight before watering")
+                                    .font(.subheadline.weight(.semibold))
+                                    .foregroundStyle(Color("AppTextPrimary"))
+                                Text(store.hasSunlightToday
+                                     ? "Check in on habits to water your garden beds."
+                                     : "Complete a Sun Session first. Without sunlight, watering is blocked.")
+                                    .font(.caption)
+                                    .foregroundStyle(Color("AppTextSecondary"))
+                            }
+                        }
+                        .padding(.horizontal, 16)
+
+                        GardenArtBanner(
+                            imageName: store.hasSunlightToday ? GardenArt.watering : GardenArt.wilt,
+                            height: 110,
+                            title: store.hasSunlightToday ? "Ready to Water" : "Waiting for Sun",
+                            subtitle: store.hasSunlightToday ? "Habits nourish living beds" : "Sun session unlocks watering"
+                        )
+                        .padding(.horizontal, 16)
+
                         if viewModel.shouldShowReminder {
                             InfoBanner(
-                                icon: "bell.badge.fill",
-                                title: "\(viewModel.uncheckedCount) habits pending",
-                                message: "Check in on your routines to keep your streak going.",
+                                icon: "drop.fill",
+                                title: "\(viewModel.uncheckedCount) plants need water",
+                                message: "Water after sunlight to keep beds healthy.",
                                 onDismiss: { viewModel.dismissReminder() }
                             )
                             .padding(.horizontal, 16)
@@ -27,9 +56,9 @@ struct HabitsView: View {
                         if viewModel.isEmpty {
                             EmptyStateView(
                                 icon: "drop.fill",
-                                title: "No habits to water!",
-                                subtitle: "Add a daily watering routine to keep your garden healthy.",
-                                buttonTitle: "Add Habit"
+                                title: "No watering habits yet",
+                                subtitle: "Add a daily watering habit. It only counts after a sun session.",
+                                buttonTitle: "Add Watering Habit"
                             ) { showAddSheet = true }
                         } else {
                             LazyVStack(spacing: 10) {

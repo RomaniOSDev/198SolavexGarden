@@ -21,7 +21,7 @@ struct OnboardingView: View {
             headline: "Welcome to Your Garden",
             description: "Solavex Garden turns daily tasks, habits, and focus sessions into a living garden that grows with you.",
             icon: "leaf.fill",
-            imageName: "widget_habits",
+            imageName: GardenArt.hero,
             accent: Color("AppAccent"),
             features: [
                 ("leaf.fill", "Plant seeds"),
@@ -35,7 +35,7 @@ struct OnboardingView: View {
             headline: "Plant Seeds & Water",
             description: "Complete tasks to plant seeds. Check in on habits to water your plants and keep them healthy.",
             icon: "drop.fill",
-            imageName: "widget_tasks",
+            imageName: GardenArt.planting,
             accent: Color("AppPrimary"),
             features: [
                 ("leaf.arrow.circlepath", "Seed bed"),
@@ -49,7 +49,7 @@ struct OnboardingView: View {
             headline: "Grow with Sunlight",
             description: "Focus sessions bring sunlight to your garden. Watch it bloom from sprouts to a flourishing paradise.",
             icon: "sun.max.fill",
-            imageName: "widget_focus",
+            imageName: GardenArt.sunlight,
             accent: Color("AppAccent"),
             features: [
                 ("timer", "Sun sessions"),
@@ -224,14 +224,25 @@ struct OnboardingPageView: View {
 
     private var previewGardenState: GardenState {
         GardenState(
-            sunlightLevel: 0.65,
-            waterLevel: 0.5,
-            soilRichness: 0.4,
-            growthStage: .sprout,
-            plantCount: 4,
-            seedsPlanted: 3,
-            speciesDiscovered: 1,
-            vitality: 0.52
+            season: .spring,
+            sunlightLevel: 0.7,
+            waterLevel: 0.55,
+            soilRichness: 0.45,
+            vitality: 0.58,
+            health: .healthy,
+            missedCareDays: 0,
+            beds: [
+                GardenBed(id: 0, stage: .sprout, health: .healthy, speciesName: "Moonseed"),
+                GardenBed(id: 1, stage: .sapling, health: .healthy, speciesName: nil),
+                GardenBed(id: 2, stage: .bloom, health: .thriving, speciesName: "Sunflare Bloom"),
+                GardenBed(id: 3, stage: .seed, health: .healthy, speciesName: nil),
+                GardenBed(id: 4, stage: .empty, health: .healthy, speciesName: nil)
+            ],
+            seedsPlanted: 4,
+            speciesDiscovered: 2,
+            canWaterToday: true,
+            hasSunlightToday: true,
+            stageTitle: "Young Plant"
         )
     }
 

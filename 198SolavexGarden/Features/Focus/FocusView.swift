@@ -12,6 +12,14 @@ struct FocusView: View {
 
                 ScrollView {
                     VStack(spacing: 20) {
+                        GardenArtBanner(
+                            imageName: GardenArt.sunlight,
+                            height: 120,
+                            title: "Sun Sessions",
+                            subtitle: "Sunlight unlocks watering for your garden"
+                        )
+                        .padding(.horizontal, 16)
+
                         dailyGoalCard
 
                         if viewModel.showBreakPrompt {

@@ -9,10 +9,10 @@ struct AchievementBannerView: View {
             IconCircle(icon: achievement.iconName, size: 44, color: Color("AppPrimary"))
 
             VStack(alignment: .leading, spacing: 3) {
-                Text("Garden Milestone")
+                Text("Species Unlocked")
                     .font(.caption.weight(.medium))
                     .foregroundStyle(Color("AppTextSecondary"))
-                Text(achievement.title)
+                Text(GardenSpecies.species(forAchievementID: achievement.id)?.name ?? achievement.title)
                     .font(.subheadline.weight(.bold))
                     .foregroundStyle(Color("AppTextPrimary"))
             }

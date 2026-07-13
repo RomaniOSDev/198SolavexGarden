@@ -65,8 +65,14 @@ final class HabitsViewModel: ObservableObject {
     func toggleCheckIn(_ habit: Habit) {
         guard let store else { return }
         let wasComplete = habit.isCompleted(on: Date())
-        store.toggleHabitCheckIn(habitID: habit.id)
-        if !wasComplete {
+        if wasComplete {
+            _ = store.toggleHabitCheckIn(habitID: habit.id)
+            HapticManager.lightTap()
+            return
+        }
+
+        let watered = store.toggleHabitCheckIn(habitID: habit.id)
+        if watered {
             HapticManager.lightTap()
             SoundManager.playComplete()
             HapticManager.success()
@@ -76,8 +82,6 @@ final class HabitsViewModel: ObservableObject {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [weak self] in
                 self?.pulsingHabitID = nil
             }
-        } else {
-            HapticManager.lightTap()
         }
     }
 

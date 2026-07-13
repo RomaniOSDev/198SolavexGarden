@@ -78,7 +78,12 @@ struct SettingsView: View {
         AppCard(accent: Color("AppAccent")) {
             VStack(spacing: 14) {
                 HStack {
-                    IconCircle(icon: store.gardenState.growthStage.icon, size: 44, color: Color("AppAccent"))
+                    Image(GardenArt.icon)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: 44, height: 44)
+                        .clipShape(Circle())
+                        .overlay(Circle().stroke(Color("AppPrimary").opacity(0.35), lineWidth: 1))
                     VStack(alignment: .leading, spacing: 2) {
                         Text(store.gardenState.stageTitle)
                             .font(.headline)
